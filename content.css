@@ -1,0 +1,98 @@
+/* Styles for the floating panel. Every class starts with "caf-"
+   (closed-account filter) so we don't clash with Chess.com's own CSS. */
+
+#caf-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  width: 320px;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background: #262421;
+  color: #e8e6e3;
+  border: 1px solid #4b4847;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+#caf-panel[hidden] { display: none; }
+
+.caf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-bottom: 1px solid #4b4847;
+  font-weight: 600;
+}
+
+.caf-collapsed .caf-body { display: none; }
+.caf-collapsed .caf-header { border-bottom: none; }
+
+.caf-body {
+  padding: 8px 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.caf-row { display: flex; align-items: center; gap: 6px; }
+.caf-row select { flex: 1; }
+
+.caf-btn {
+  background: #81b64c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.caf-icon-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.caf-status { color: #bab9b8; font-size: 12px; }
+
+.caf-list { margin: 0; padding: 0; list-style: none; }
+
+.caf-item {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  gap: 2px 6px;
+  padding: 4px 0;
+  border-top: 1px solid #3a3836;
+}
+
+.caf-item a { color: #e8e6e3; font-weight: 600; text-decoration: none; }
+.caf-item a:hover { text-decoration: underline; }
+
+.caf-outcome { font-weight: 700; text-align: center; }
+.caf-w .caf-outcome { color: #81b64c; }
+.caf-l .caf-outcome { color: #e05c5c; }
+.caf-d .caf-outcome { color: #bab9b8; }
+
+.caf-meta { grid-column: 2 / 4; color: #9e9c9a; font-size: 11px; }
+
+.caf-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  align-self: center;
+  white-space: nowrap;
+}
+.caf-badge-fair-play { background: #b33430; color: #fff; }
+.caf-badge-closed { background: #5c5a58; color: #fff; }
+
+/* Rows in Chess.com's own game list */
+.caf-match { outline: 2px solid #b33430 !important; outline-offset: -2px; }
+.caf-hidden { display: none !important; }

@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Chess.com Cheater Game Filter",
+  "version": "0.1.0",
+  "description": "Find and filter your Chess.com games against opponents whose accounts are now closed (often for fair-play violations).",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "closed-account-filter@mypark88",
+      "strict_min_version": "115.0"
+    }
+  },
+
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.chess.com/*"],
+
+  "background": {
+    "scripts": ["background.js"]
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.chess.com/member/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
