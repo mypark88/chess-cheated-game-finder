@@ -1,4 +1,4 @@
-# Chess.com Cheated Game Filter (Firefox, Manifest V3)
+# Chess.com Cheated Game Finder (Firefox, Manifest V3)
 
 A small Firefox extension that finds the games a Chess.com player has played
 against opponents whose accounts are now **closed**. A closed account is often
